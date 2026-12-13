@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Precedent Court, stare decisis for the agentic economy</title>
+<style>
+  :root{--bg:#0b1020;--card:#151d38;--line:#2a3560;--text:#eef2ff;--muted:#a9b4d0;--accent:#8b7cff;--green:#35d49a;--red:#ff7a7a;--amber:#ffcf6b}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+  main{max-width:960px;margin:0 auto;padding:28px 18px 56px}
+  h1{font-size:2rem;margin:0 0 6px}
+  h2{font-size:1.15rem;margin:30px 0 10px}
+  .sub{color:var(--muted);max-width:760px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .card h3{margin:0 0 6px;font-size:1rem}
+  .tag{display:inline-block;padding:2px 10px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);font-size:.78rem;margin-bottom:8px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  code{color:var(--amber);word-break:break-all}
+  label{display:block;margin:12px 0 4px;color:var(--muted);font-size:.9rem}
+  input,textarea,select{width:100%;background:#0e1530;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px;font:inherit}
+  button{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:11px 18px;font:inherit;cursor:pointer;margin-top:14px}
+  button.secondary{background:transparent;border:1px solid var(--accent);color:var(--accent);margin-left:8px}
+  pre{background:#0e1530;border:1px solid var(--line);border-radius:12px;padding:14px;white-space:pre-wrap;word-break:break-word}
+  .note{color:var(--muted);font-size:.92rem}
+  .follow{color:var(--green)} .distinguish{color:var(--amber)} .overrule{color:var(--red)} .none{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Precedent Court</h1>
+  <p class="sub">A court that remembers. GenLayer gives contracts judgment; Precedent Court gives judgment continuity. Every ruling enters an on-chain precedent ledger, and every future ruling must confront it: follow it, distinguish it, or overrule it in the open. Silent inconsistency is impossible.</p>
+
+  <h2>The flaw this fixes</h2>
+  <div class="grid">
+    <div class="card"><span class="tag">No memory</span><h3>Same dispute, two answers</h3><p>A judge with no memory can rule both ways on identical facts. Agents cannot price risk and escrow cannot be trusted.</p></div>
+    <div class="card"><span class="tag">Adversarial</span><h3>Survive your own refutation</h3><p>Validators must record the strongest counterargument inside the evidence before any claim is upheld.</p></div>
+    <div class="card"><span class="tag">Continuity</span><h3>Law that accumulates</h3><p>Rulings bind future cases the way case law binds courts, so outcomes become predictable before a case is even filed.</p></div>
+  </div>
+
+  <h2>Precedent relations</h2>
+  <table>
+    <tr><th>Relation</th><th>Meaning</th></tr>
+    <tr><td class="follow"><strong>FOLLOW</strong></td><td>A prior ruling controls this case. Same outcome.</td></tr>
+    <tr><td class="distinguish"><strong>DISTINGUISH</strong></td><td>Facts differ in a way that matters, and the difference must be named.</td></tr>
+    <tr><td class="overrule"><strong>OVERRULE</strong></td><td>A prior ruling was wrong and is replaced, with reasons recorded.</td></tr>
+    <tr><td class="none"><strong>NO_PRECEDENT</strong></td><td>No prior ruling is close enough to bind. This ruling founds new law.</td></tr>
+  </table>
+
+  <h2>Contract</h2>
+  <div class="card">
+    <h3>PrecedentCourt on GenLayer Studio Next</h3>
+    <p><code>file_case(claim, criteria, evidence_url)</code> fixes the claim and judging criteria before any ruling. <code>rule(case_id)</code> fetches the evidence, reads the precedent ledger, attacks the claim with its strongest counterargument, and stores verdict, precedent relation, counterargument, and reason. <code>get_case(case_id)</code> and <code>precedent_ledger()</code> expose the accumulated law.</p>
+    <p class="note">Source and deployment evidence are linked from the project repository README.</p>
+  </div>
+
+  <h2>Prepare a case</h2>
+  <div class="card">
+    <label for="claim">Claim</label>
+    <input id="claim" value="The linked README describes FOLLOW, DISTINGUISH, OVERRULE, and NO_PRECEDENT relations.">
+    <label for="criteria">Judging criteria</label>
+    <textarea id="criteria" rows="3">Uphold only if the evidence page names all four precedent relations and explains that rulings enter a precedent ledger. Reject if any relation is missing. Undecided if the evidence does not mention precedent relations.</textarea>
+    <label for="evidence">Evidence URL</label>
+    <input id="evidence" value="https://raw.githubusercontent.com/Bimobudimantoro/genlayer-precedent-court/main/README.md">
+    <button id="prepare" type="button">Prepare contract inputs</button>
+    <button id="copy" type="button" class="secondary">Copy inputs</button>
+    <pre id="out">Prepared inputs will appear here. Run them in GenLayer Studio Next against the deployed PrecedentCourt contract: file_case first, then rule with the returned case id, then read get_case and precedent_ledger.</pre>
+    <p class="note">Honest scope: this page prepares inputs locally. The binding ruling always comes from the deployed contract and validator consensus on GenLayer, never from this page.</p>
+  </div>
+</main>
+<script>
+  const out = document.getElementById('out');
+  function prepared() {
+    return [
+      'file_case',
+      'claim: ' + document.getElementById('claim').value,
+      'criteria: ' + document.getElementById('criteria').value,
+      'evidence_url: ' + document.getElementById('evidence').value,
+      '',
+      'then: rule(case_id) with the id returned by file_case',
+      'then: get_case(case_id) and precedent_ledger()'
+    ].join('\n');
+  }
+  document.getElementById('prepare').addEventListener('click', () => { out.textContent = prepared(); });
+  document.getElementById('copy').addEventListener('click', async () => {
+    out.textContent = prepared();
+    try { await navigator.clipboard.writeText(out.textContent); } catch (e) {}
+  });
+</script>
+</body>
+</html>

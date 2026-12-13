@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="760" viewBox="0 0 1600 760">
+<rect width="1600" height="760" fill="#0b1020"/>
+<text x="800" y="70" text-anchor="middle" font-family="sans-serif" font-size="42" font-weight="bold" fill="#eef2ff">Precedent Court: a court that remembers</text>
+<g font-family="sans-serif" font-size="25" fill="#eef2ff">
+<rect x="60" y="150" width="360" height="150" rx="18" fill="#151d38" stroke="#8b7cff" stroke-width="3"/>
+<text x="240" y="205" text-anchor="middle" font-weight="bold">1. File case</text>
+<text x="240" y="245" text-anchor="middle" fill="#a9b4d0">claim + criteria</text>
+<text x="240" y="280" text-anchor="middle" fill="#a9b4d0">+ evidence URL</text>
+<rect x="620" y="120" width="360" height="210" rx="18" fill="#151d38" stroke="#35d49a" stroke-width="3"/>
+<text x="800" y="175" text-anchor="middle" font-weight="bold">2. Validators rule</text>
+<text x="800" y="220" text-anchor="middle" fill="#a9b4d0">fetch evidence</text>
+<text x="800" y="258" text-anchor="middle" fill="#a9b4d0">strongest counterargument</text>
+<text x="800" y="296" text-anchor="middle" fill="#a9b4d0">read precedent ledger</text>
+<rect x="1180" y="150" width="360" height="150" rx="18" fill="#151d38" stroke="#ffcf6b" stroke-width="3"/>
+<text x="1360" y="205" text-anchor="middle" font-weight="bold">3. Verdict</text>
+<text x="1360" y="245" text-anchor="middle" fill="#a9b4d0">UPHELD / REJECTED</text>
+<text x="1360" y="280" text-anchor="middle" fill="#a9b4d0">/ UNDECIDED</text>
+<path d="M420 225 H610" stroke="#8b7cff" stroke-width="5" marker-end="url(#a)"/>
+<path d="M980 225 H1170" stroke="#35d49a" stroke-width="5" marker-end="url(#a)"/>
+<rect x="330" y="450" width="940" height="180" rx="18" fill="#101a3a" stroke="#8b7cff" stroke-width="3"/>
+<text x="800" y="510" text-anchor="middle" font-weight="bold">Precedent ledger: every ruling binds the next case</text>
+<text x="800" y="560" text-anchor="middle"><tspan fill="#35d49a">FOLLOW</tspan><tspan fill="#a9b4d0">  ·  </tspan><tspan fill="#ffcf6b">DISTINGUISH</tspan><tspan fill="#a9b4d0">  ·  </tspan><tspan fill="#ff7a7a">OVERRULE</tspan><tspan fill="#a9b4d0">  ·  </tspan><tspan fill="#8b7cff">NO_PRECEDENT</tspan></text>
+<text x="800" y="600" text-anchor="middle" fill="#a9b4d0">Deviation must be named. Silent inconsistency is impossible.</text>
+<path d="M1360 300 V540 H1280" fill="none" stroke="#ffcf6b" stroke-width="5" marker-end="url(#a)"/>
+<path d="M620 540 H240 V310" fill="none" stroke="#8b7cff" stroke-width="5" stroke-dasharray="12 10" marker-end="url(#a)"/>
+</g>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6 Z" fill="#eef2ff"/></marker></defs>
+</svg>
