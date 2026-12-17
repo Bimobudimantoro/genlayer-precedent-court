@@ -10,6 +10,8 @@ Human law solved this centuries ago with **precedent**. Today's ruling binds tom
 
 Live app: https://bimobudimantoro.github.io/genlayer-precedent-court/
 
+Current version: **v2** (18 December 2026), exact repeats never fall out of memory. Full history in [CHANGELOG.md](CHANGELOG.md).
+
 ## The two rules of the court
 
 | Rule | What validators must do |
@@ -52,10 +54,19 @@ flowchart TD
 ```text
 file_case(claim, criteria, evidence_url)   open a case, rules fixed first
 rule(case_id)                              adversarial, precedent-bound ruling
-get_case(case_id)                          verdict, relation, counterargument, reason
+get_case(case_id)                          verdict, relation, counterargument, reason, exact_repeat_of
+exact_repeats(case_id)                     earlier ruled cases identical to this filing
 precedent_ledger()                         the accumulated law of this court
 total_cases()                              number of cases filed
 ```
+
+## Exact repeats never fall out of memory (v2)
+
+The precedent ledger is a bounded tail of the most recent rulings (3,500 characters), so an old entry can scroll off it while the case itself remains stored and readable by id. A steward review of v1 pointed out the consequence: an identical repeat filing could be finalized as `NO_PRECEDENT` without considering the earlier ruling.
+
+v2 closes that hole. Before ruling, the contract scans every stored case for an exact repeat, identical claim, criteria, and evidence URL, already ruled, and loads those earlier rulings into the adjudication input as binding precedent, regardless of the ledger tail. When an exact repeat exists, `NO_PRECEDENT` is forbidden in the prompt and the equivalence principle, and a deterministic guard corrects it to `FOLLOW` or `OVERRULE` if validator output tries it anyway, recording the correction in the stored reason.
+
+Live test on the v2 contract (`0x22B14A028099345223EF4c28a92bD72eE494D348`, GenLayer Studio): case 0 founded the ledger, twelve intervening rulings pushed its entry out of the 3,500-character tail (verified by marker absence in `precedent_ledger()` while `get_case(0)` still returned the ruling), then case 13 refiled case 0 identically. `exact_repeats(13)` returned case 0 before ruling, and case 13 ruled `UPHELD` with relation `FOLLOW`, reason "Following Case 0: ...", and `exact_repeat_of` recorded as `0`. Full evidence, transactions, and the honest rerun notes are in [CHANGELOG.md](CHANGELOG.md).
 
 ## Why this is new
 
@@ -68,6 +79,6 @@ GenLayer gives contracts judgment. Precedent Court gives judgment **continuity**
 
 ## Honest scope
 
-- The ledger keeps the most recent rulings in contract state; every case remains individually readable by id.
+- The ledger keeps the most recent rulings within a 3,500-character tail; every case remains individually readable by id, and exact repeats are reloaded from stored cases before ruling, so eviction from the tail never erases binding precedent for an identical filing. Near-duplicate filings that are not identical still rely on the ledger tail and validator judgment.
 - Evidence must be a public HTTPS page validators can render.
 - This contract records verdicts and precedent. Wiring a verdict to escrow release or reputation is the natural next step, and the ledger is the interface those systems would read.

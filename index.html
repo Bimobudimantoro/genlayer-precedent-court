@@ -52,8 +52,9 @@
 
   <h2>Contract</h2>
   <div class="card">
-    <h3>PrecedentCourt on GenLayer Studio Next</h3>
-    <p><code>file_case(claim, criteria, evidence_url)</code> fixes the claim and judging criteria before any ruling. <code>rule(case_id)</code> fetches the evidence, reads the precedent ledger, attacks the claim with its strongest counterargument, and stores verdict, precedent relation, counterargument, and reason. <code>get_case(case_id)</code> and <code>precedent_ledger()</code> expose the accumulated law.</p>
+    <h3>PrecedentCourt v2 on GenLayer Studio</h3>
+    <p><code>file_case(claim, criteria, evidence_url)</code> fixes the claim and judging criteria before any ruling. <code>rule(case_id)</code> loads exact-repeat rulings from stored cases, fetches the evidence, reads the precedent ledger, attacks the claim with its strongest counterargument, and stores verdict, precedent relation, counterargument, and reason. <code>get_case(case_id)</code>, <code>exact_repeats(case_id)</code>, and <code>precedent_ledger()</code> expose the accumulated law.</p>
+    <p>Exact repeats never fall out of memory: even after an earlier ruling scrolls off the bounded 3,500-character ledger tail, an identical claim, criteria, and evidence URL reloads that ruling from stored cases, so it cannot be finalized as NO_PRECEDENT. Contract <code>0x22B14A028099345223EF4c28a92bD72eE494D348</code>.</p>
     <p class="note">Source and deployment evidence are linked from the project repository README.</p>
   </div>
 
@@ -67,7 +68,7 @@
     <input id="evidence" value="https://raw.githubusercontent.com/Bimobudimantoro/genlayer-precedent-court/main/README.md">
     <button id="prepare" type="button">Prepare contract inputs</button>
     <button id="copy" type="button" class="secondary">Copy inputs</button>
-    <pre id="out">Prepared inputs will appear here. Run them in GenLayer Studio Next against the deployed PrecedentCourt contract: file_case first, then rule with the returned case id, then read get_case and precedent_ledger.</pre>
+    <pre id="out">Prepared inputs will appear here. Run them in GenLayer Studio against the deployed PrecedentCourt v2 contract: file_case first, then rule with the returned case id, then read get_case, exact_repeats, and precedent_ledger.</pre>
     <p class="note">Honest scope: this page prepares inputs locally. The binding ruling always comes from the deployed contract and validator consensus on GenLayer, never from this page.</p>
   </div>
 </main>
